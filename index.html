@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>廍子安居社會住宅｜結至12/24查驗統計</title>
+  <title>廍子安居社會住宅｜結至12月24日查驗統計</title>
   <!-- 載入 Tailwind CSS 進行響應式輔助排版 -->
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
@@ -12,7 +12,7 @@
       --bg-base: #F4F6F9;
       --bg-glow-1: #EBF0F5;
       --bg-glow-2: #F7F5F2;
-      --card-bg: rgba(252, 253, 254, 0.88);
+      --card-bg: rgba(255, 255, 255, 0.82);
       --border-soft: rgba(203, 213, 225, 0.55);
       --border-mid: #CBD5E1;
       --text-main: #2C3A47;
@@ -25,7 +25,7 @@
       --color-open: #C97A57;         /* 未結案：暖陶土琥珀 */
       --color-open-bg: #FBF3EE;
 
-      /* 優先級別色 */
+      /* 時效優先級別色 */
       --color-high: #B85D53;         /* 高優先：暖赭紅 */
       --color-high-bg: #FBF2F1;
       --color-mid: #C49245;          /* 中優先：暖琥珀 */
@@ -140,7 +140,7 @@
     .slide.active .d3 { transition-delay: 0.24s; }
     .slide.active .d4 { transition-delay: 0.32s; }
 
-    /* 柔光玻璃擬態卡片 */
+    /* 象牙白／霧白柔光玻璃卡片 */
     .m-card {
       background: var(--card-bg);
       backdrop-filter: blur(18px);
@@ -414,13 +414,13 @@
   <!-- 柔和淺色珍珠霧灰藍背景 -->
   <div class="ambient-bg"></div>
 
-  <!-- 原生 HTML5 背景音樂（GitHub Pages 直連 MP3，取代 YouTube IFrame API） -->
+  <!-- 原生 HTML5 背景音樂（GitHub Pages 直連 MP3） -->
   <audio id="bgMusic" src="https://h1209129.github.io/buzihousing/%E6%9B%B9%E9%9B%85%E9%9B%AF%20Olivia%20%EF%BD%9C%E6%94%BE%E5%BF%83%E7%9A%84%E5%9C%B0%E6%96%B9%20%EF%BD%9COfficial%20MV.mp3" loop preload="auto" playsinline></audio>
 
   <!-- 左下角莫蘭迪霧白玻璃浮動音樂圓鈕 -->
   <button id="musicFab" class="music-fab" type="button" aria-label="背景音樂開關">
     <span class="music-icon-wrap" aria-hidden="true">♫</span>
-    <span class="music-label" id="musicLabel">放心的地方｜播放</span>
+    <span class="music-label" id="musicLabel">播放背景音樂</span>
   </button>
 
   <!-- 右側極簡圓點導覽 -->
@@ -435,7 +435,7 @@
   <!-- 簡報主視窗 -->
   <main class="deck-viewport" id="deck">
 
-    <!-- ==================== 第 1 頁：封面與 KPI 總覽 ==================== -->
+    <!-- ==================== 第 1 頁：封面與 KPI ==================== -->
     <section class="slide active" data-index="0">
       <div class="slide-inner">
         <div class="m-card p-8 md:p-12 relative overflow-hidden">
@@ -449,7 +449,7 @@
           </div>
 
           <h1 class="anim d1 text-3xl md:text-5xl font-extrabold tracking-tight mb-3" style="color:var(--text-main);">
-            廍子安居社會住宅｜結至12/24查驗統計
+            廍子安居社會住宅｜結至12月24日查驗統計
           </h1>
 
           <div class="anim d2 flex flex-wrap items-center gap-3 text-sm md:text-base mb-10 pb-6 border-b"
@@ -459,16 +459,16 @@
 
           <!-- 4 張動態計數 KPI 卡片 -->
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 anim d3">
-            <!-- KPI 1: 累計查驗 -->
+            <!-- KPI 1: 合計查驗 -->
             <div class="rounded-2xl p-5 border relative overflow-hidden transition-transform duration-300 hover:-translate-y-1"
                  style="background:rgba(255,255,255,0.9); border-color:var(--border-soft); box-shadow:0 4px 14px rgba(44,58,71,0.04);">
               <div class="absolute top-0 left-0 right-0 h-1" style="background:#3A506B;"></div>
-              <div class="text-sm font-semibold mb-2" style="color:var(--text-sub);">累計查驗</div>
+              <div class="text-sm font-semibold mb-2" style="color:var(--text-sub);">合計查驗</div>
               <div class="text-4xl font-extrabold tabular-nums" style="color:#2C3A47;">
-                <span class="kpi-num" data-target="288">0</span>
+                <span class="kpi-num" data-target="289">0</span>
                 <span class="text-base font-medium ml-1" style="color:var(--text-sub);">份</span>
               </div>
-              <div class="text-xs mt-2" style="color:var(--text-muted);">較上週新增 4 份</div>
+              <div class="text-xs mt-2" style="color:var(--text-muted);">累計至 2026/12/24</div>
             </div>
 
             <!-- KPI 2: 已結案 -->
@@ -477,10 +477,10 @@
               <div class="absolute top-0 left-0 right-0 h-1" style="background:var(--color-closed);"></div>
               <div class="text-sm font-semibold mb-2" style="color:var(--text-sub);">已結案</div>
               <div class="text-4xl font-extrabold tabular-nums" style="color:var(--color-closed);">
-                <span class="kpi-num" data-target="271">0</span>
+                <span class="kpi-num" data-target="275">0</span>
                 <span class="text-base font-medium ml-1" style="color:var(--text-sub);">份</span>
               </div>
-              <div class="text-xs font-semibold mt-2" style="color:var(--color-closed);">結案率 94.1%</div>
+              <div class="text-xs font-semibold mt-2" style="color:var(--color-closed);">結案率 95.2%</div>
             </div>
 
             <!-- KPI 3: 未結案 -->
@@ -489,10 +489,10 @@
               <div class="absolute top-0 left-0 right-0 h-1" style="background:var(--color-open);"></div>
               <div class="text-sm font-semibold mb-2" style="color:var(--text-sub);">未結案</div>
               <div class="text-4xl font-extrabold tabular-nums" style="color:var(--color-open);">
-                <span class="kpi-num" data-target="17">0</span>
+                <span class="kpi-num" data-target="14">0</span>
                 <span class="text-base font-medium ml-1" style="color:var(--text-sub);">份</span>
               </div>
-              <div class="text-xs font-semibold mt-2" style="color:var(--color-open);">佔比 5.9%</div>
+              <div class="text-xs font-semibold mt-2" style="color:var(--color-open);">佔比 4.8%</div>
             </div>
 
             <!-- KPI 4: 缺失改善 -->
@@ -504,7 +504,7 @@
                 <span class="kpi-num" data-target="101">0</span>
                 <span class="text-base font-medium ml-1" style="color:var(--text-sub);">份</span>
               </div>
-              <div class="text-xs mt-2" style="color:var(--text-muted);">佔整體查驗 35.1%</div>
+              <div class="text-xs mt-2" style="color:var(--text-muted);">佔整體查驗 34.9%</div>
             </div>
           </div>
         </div>
@@ -520,7 +520,7 @@
         </div>
         <h2 class="anim d1 text-2xl md:text-3xl font-bold mb-2" style="color:var(--text-main);">查驗結構與結案狀態總覽</h2>
         <p class="anim d2 text-sm md:text-base mb-6" style="color:var(--text-sub);">
-          累計 288 份查驗文件中，整體結案率達 <strong style="color:var(--color-closed);">94.1%（已結案 271 份</strong>，<strong style="color:var(--color-open);">未結案 17 份 / 5.9%）</strong>，缺失改善類佔比最高。
+          累計 289 份查驗文件中，整體結案率達 <strong style="color:var(--color-closed);">95.2%（已結案 275 份</strong>、<strong style="color:var(--color-open);">未結案 14 份）</strong>，缺失改善類佔比最高。
         </p>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 anim d3">
@@ -529,8 +529,8 @@
             <h3 class="text-base font-bold mb-4 self-start" style="color:var(--text-main);">結案狀態比例</h3>
             <div class="relative flex items-center justify-center">
               <!-- r=84, 圓周 = 2 * π * 84 = 527.79 -->
-              <!-- 未結案 17/288 = 5.903% -> 31.15 -->
-              <!-- 已結案 271/288 = 94.097% -> 496.64 -->
+              <!-- 未結案 14/289 = 4.844% -> 25.57 -->
+              <!-- 已結案 275/289 = 95.156% -> 502.22 -->
               <svg class="donut-svg" viewBox="0 0 220 220" aria-label="結案與未結案比例甜甜圈圖">
                 <circle cx="110" cy="110" r="84" fill="none" stroke="#E6ECF2" stroke-width="32"></circle>
                 <!-- 未結案（暖陶土琥珀 #C97A57）：從 12 點鐘方向順時針往右展開 -->
@@ -542,39 +542,40 @@
                 <circle id="segClosed" class="donut-seg" cx="110" cy="110" r="84"
                   stroke="#4F7CAC"
                   stroke-dasharray="0 527.79"
-                  stroke-dashoffset="-31.15"></circle>
+                  stroke-dashoffset="-25.57"></circle>
               </svg>
-              <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                <span class="text-3xl font-extrabold" style="color:var(--color-closed);">94.1%</span>
-                <span class="text-xs font-semibold mt-0.5" style="color:var(--text-sub);">整體結案率</span>
+              <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center">
+                <span class="text-3xl font-extrabold leading-tight" style="color:var(--color-closed);">95.2%</span>
+                <span class="text-xs font-semibold mt-0.5" style="color:var(--text-sub);">結案率</span>
+                <span class="text-xs font-bold mt-1" style="color:var(--color-open);">未結案 14 份</span>
               </div>
             </div>
 
             <div class="flex flex-wrap justify-center gap-5 mt-5 text-sm">
               <div class="flex items-center gap-2">
                 <span class="w-3 h-3 rounded-full" style="background:var(--color-open);"></span>
-                <span style="color:var(--text-main);">未結案 <strong>17</strong> 份 (5.9%)</span>
+                <span style="color:var(--text-main);">未結案 <strong>14</strong> 份 (4.8%)</span>
               </div>
               <div class="flex items-center gap-2">
                 <span class="w-3 h-3 rounded-full" style="background:var(--color-closed);"></span>
-                <span style="color:var(--text-main);">已結案 <strong>271</strong> 份 (94.1%)</span>
+                <span style="color:var(--text-main);">已結案 <strong>275</strong> 份 (95.2%)</span>
               </div>
             </div>
           </div>
 
           <!-- 右側：四大類別水平長條圖 -->
           <div class="lg:col-span-7 m-card p-6 flex flex-col justify-center">
-            <h3 class="text-base font-bold mb-6" style="color:var(--text-main);">四大類別文件數量分布（合計 288 份）</h3>
+            <h3 class="text-base font-bold mb-6" style="color:var(--text-main);">四大類別文件數量分布（合計 289 份）</h3>
             <div class="space-y-6">
               <div>
                 <div class="flex justify-between items-center text-sm mb-2">
                   <span class="flex items-center gap-2 font-semibold" style="color:var(--text-main);">
                     <span class="w-3 h-3 rounded-sm" style="background:var(--bar-1);"></span>缺失改善
                   </span>
-                  <span class="font-bold tabular-nums" style="color:var(--text-main);">101 份 <span class="font-normal" style="color:var(--text-sub);">(35.1%)</span></span>
+                  <span class="font-bold tabular-nums" style="color:var(--text-main);">101 份 <span class="font-normal" style="color:var(--text-sub);">(34.9%)</span></span>
                 </div>
                 <div class="w-full h-4 rounded-full overflow-hidden" style="background:#EDF2F7;">
-                  <div class="bar-fill" style="background:var(--bar-1);" data-width="35.1%"></div>
+                  <div class="bar-fill" style="background:var(--bar-1);" data-width="34.9%"></div>
                 </div>
               </div>
 
@@ -595,10 +596,10 @@
                   <span class="flex items-center gap-2 font-semibold" style="color:var(--text-main);">
                     <span class="w-3 h-3 rounded-sm" style="background:var(--bar-3);"></span>施工查驗
                   </span>
-                  <span class="font-bold tabular-nums" style="color:var(--text-main);">60 份 <span class="font-normal" style="color:var(--text-sub);">(20.8%)</span></span>
+                  <span class="font-bold tabular-nums" style="color:var(--text-main);">61 份 <span class="font-normal" style="color:var(--text-sub);">(21.1%)</span></span>
                 </div>
                 <div class="w-full h-4 rounded-full overflow-hidden" style="background:#EDF2F7;">
-                  <div class="bar-fill" style="background:var(--bar-3);" data-width="20.8%"></div>
+                  <div class="bar-fill" style="background:var(--bar-3);" data-width="21.1%"></div>
                 </div>
               </div>
 
@@ -607,10 +608,10 @@
                   <span class="flex items-center gap-2 font-semibold" style="color:var(--text-main);">
                     <span class="w-3 h-3 rounded-sm" style="background:var(--bar-4);"></span>材料查驗
                   </span>
-                  <span class="font-bold tabular-nums" style="color:var(--text-main);">52 份 <span class="font-normal" style="color:var(--text-sub);">(18.1%)</span></span>
+                  <span class="font-bold tabular-nums" style="color:var(--text-main);">52 份 <span class="font-normal" style="color:var(--text-sub);">(18.0%)</span></span>
                 </div>
                 <div class="w-full h-4 rounded-full overflow-hidden" style="background:#EDF2F7;">
-                  <div class="bar-fill" style="background:var(--bar-4);" data-width="18.1%"></div>
+                  <div class="bar-fill" style="background:var(--bar-4);" data-width="18.0%"></div>
                 </div>
               </div>
             </div>
@@ -629,7 +630,7 @@
         <h2 class="anim d1 text-2xl md:text-3xl font-bold mb-2" style="color:var(--text-main);">時效分級追蹤</h2>
         <div class="anim d2 text-sm px-4 py-2.5 rounded-xl mb-5 border"
              style="background:#F0F5FA; border-color:rgba(74,116,158,0.2); color:var(--text-main);">
-          內部工作每週總結，要求下週完成 ｜ 週日～週六為一週｜本週統計 <strong>12/20～12/26</strong>（因 12/25 國定假日提前於 12/24 結算）。點擊各筆「<strong>+ / -</strong>」展開詳細抽查項目與經過天數。
+          內部工作每週總結，要求下週完成｜週日～週六為一週｜本週統計 <strong>12/20～12/26</strong>（因 12/25 國定假日提前於 12/24 結算）。點擊各筆「<strong>+ / -</strong>」展開詳細抽查項目與經過天數。
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 anim d3" id="riskCardsContainer">
@@ -638,7 +639,7 @@
       </div>
     </section>
 
-    <!-- ==================== 第 4 頁：未結案清單（17 筆） ==================== -->
+    <!-- ==================== 第 4 頁：未結案清單（共 14 筆） ==================== -->
     <section class="slide" data-index="3">
       <div class="slide-inner">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-4">
@@ -647,23 +648,23 @@
                  style="background:var(--color-open-bg); color:var(--color-open); border:1px solid rgba(201,122,87,0.25);">
               04 / 未結案清單
             </div>
-            <h2 class="anim d1 text-2xl md:text-3xl font-bold" style="color:var(--text-main);">未結案清單（17 筆）</h2>
+            <h2 class="anim d1 text-2xl md:text-3xl font-bold" style="color:var(--text-main);">未結案清單（共 14 筆）</h2>
           </div>
 
           <div class="anim d2 flex flex-wrap items-center gap-2">
             <div class="inline-flex p-1 rounded-xl border" style="background:#EBF0F5; border-color:var(--border-soft);" id="openFilterTabs">
               <button data-type="all" class="open-tab-btn px-3 py-1 rounded-lg text-xs font-semibold transition cursor-pointer"
-                      style="background:#FFFFFF; color:#2C3A47; box-shadow:0 1px 4px rgba(0,0,0,0.06);">全部 (17)</button>
+                      style="background:#FFFFFF; color:#2C3A47; box-shadow:0 1px 4px rgba(0,0,0,0.06);">全部 (14)</button>
               <button data-type="缺失" class="open-tab-btn px-3 py-1 rounded-lg text-xs font-semibold transition cursor-pointer"
-                      style="color:#5C6B7A;">缺失 (11)</button>
+                      style="color:#5C6B7A;">缺失 (7)</button>
               <button data-type="查驗" class="open-tab-btn px-3 py-1 rounded-lg text-xs font-semibold transition cursor-pointer"
-                      style="color:#5C6B7A;">查驗 (6)</button>
+                      style="color:#5C6B7A;">查驗 (7)</button>
             </div>
             <input type="text" id="openSearchInput" placeholder="搜尋日期、編號或項目關鍵字..."
               class="w-full md:w-64 px-3.5 py-2 rounded-xl text-sm border outline-none transition focus:ring-2"
               style="background:#FFFFFF; border-color:var(--border-mid); color:var(--text-main); --tw-ring-color:rgba(79,124,172,0.25);">
             <span id="openCountBadge" class="text-xs font-semibold px-3 py-2 rounded-xl whitespace-nowrap"
-                  style="background:#EEF4FA; color:#4F7CAC;">顯示 17 筆</span>
+                  style="background:#EEF4FA; color:#4F7CAC;">顯示 14 筆</span>
           </div>
         </div>
 
@@ -681,7 +682,7 @@
                 </tr>
               </thead>
               <tbody id="openTableBody">
-                <!-- JS 動態填入 17 筆未結案資料 -->
+                <!-- JS 動態填入 14 筆未結案資料 -->
               </tbody>
             </table>
           </div>
@@ -689,7 +690,7 @@
       </div>
     </section>
 
-    <!-- ==================== 第 5 頁：全部查驗資料互動篩選總表（288 筆） ==================== -->
+    <!-- ==================== 第 5 頁：全部查驗資料互動篩選總表（共 289 筆） ==================== -->
     <section class="slide" data-index="4">
       <div class="slide-inner">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-4">
@@ -698,7 +699,7 @@
                  style="background:#EEF4FA; color:#4F7CAC; border:1px solid rgba(79,124,172,0.22);">
               05 / 全部查驗總表
             </div>
-            <h2 class="anim d1 text-2xl md:text-3xl font-bold" style="color:var(--text-main);">全部查驗資料互動篩選總表（288 筆）</h2>
+            <h2 class="anim d1 text-2xl md:text-3xl font-bold" style="color:var(--text-main);">全部查驗資料互動篩選總表（共 289 筆）</h2>
           </div>
 
           <div class="anim d2 flex items-center gap-2">
@@ -712,19 +713,19 @@
           <div class="inline-flex p-1 rounded-xl border" style="background:#EBF0F5; border-color:var(--border-soft);" id="allFilterTabs">
             <button data-filter="all" class="tab-btn px-4 py-1.5 rounded-lg text-sm font-semibold transition cursor-pointer"
                     style="background:#FFFFFF; color:#2C3A47; box-shadow:0 1px 4px rgba(0,0,0,0.06);">
-              全部 (288)
+              全部 (289)
             </button>
             <button data-filter="open" class="tab-btn px-4 py-1.5 rounded-lg text-sm font-semibold transition cursor-pointer"
                     style="color:#5C6B7A;">
-              未結案 (17)
+              未結案 (14)
             </button>
             <button data-filter="closed" class="tab-btn px-4 py-1.5 rounded-lg text-sm font-semibold transition cursor-pointer"
                     style="color:#5C6B7A;">
-              結案 (271)
+              結案 (275)
             </button>
           </div>
 
-          <span id="allResultCount" class="text-xs font-medium" style="color:var(--text-sub);">目前顯示第 1–15 筆 / 共 288 筆</span>
+          <span id="allResultCount" class="text-xs font-medium" style="color:var(--text-sub);">目前顯示第 1–12 筆 / 共 289 筆</span>
         </div>
 
         <div class="m-card p-3 anim d3">
@@ -751,7 +752,7 @@
                     style="border-color:var(--border-mid); color:var(--text-main);">
               上一頁資料
             </button>
-            <span id="pageInfoText" class="text-xs font-semibold" style="color:var(--text-sub);">第 1 / 20 頁</span>
+            <span id="pageInfoText" class="text-xs font-semibold" style="color:var(--text-sub);">第 1 / 25 頁</span>
             <button id="pageNextBtn" class="px-3.5 py-1.5 rounded-lg border font-medium transition cursor-pointer hover:bg-slate-50 disabled:opacity-40"
                     style="border-color:var(--border-mid); color:var(--text-main);">
               下一頁資料
@@ -780,13 +781,10 @@
   </footer>
 
   <script>
-    // ===== 1. 真實未結案資料（結至 2026-12-24，共 17 筆） =====
+    // ===== 1. 最新未結案資料（結至 2026-12-24，共 14 筆） =====
     const openRecords = [
-      // 高優先（逾 2 週，12/06 以前，共 4 筆）
-      { date: "2026-11-26", id: "5268", desc: "B棟5F(X8-9Y5-6)陽台給水配管固定間距不足--有缺失", days: "28天", type: "缺失", group: "high" },
-      { date: "2026-11-27", id: "5289", desc: "B棟6F(X4-5Y6-7)廁所給水配管固定間距不足--有缺失", days: "27天", type: "缺失", group: "high" },
+      // 高優先（逾 2 週，12/06 以前，共 1 筆）
       { date: "2026-12-02", id: "5340", desc: "B棟7F(X1-2Y7-8)廁所馬桶專用插座高30cm預埋盒遭磁磚貼覆掩埋未依圖說預留孔位--有缺失", days: "22天", type: "缺失", group: "high" },
-      { date: "2026-12-04", id: "5381", desc: "B棟6F(X6-7Y7-8)陽台給水配管固定間距不足--有缺失", days: "20天", type: "缺失", group: "high" },
       // 中優先（1～2 週，12/07～12/19，共 10 筆）
       { date: "2026-12-07", id: "5402", desc: "B棟6F(X8-9Y7-8)陽台4英吋RP 鑄鐵管（CIP）未依圖說施作消能管--有缺失", days: "17天", type: "缺失", group: "mid" },
       { date: "2026-12-08", id: "5451", desc: "B棟12F隔間牆放樣配管查驗", days: "16天", type: "查驗", group: "mid" },
@@ -801,10 +799,10 @@
       // 本週新增（12/20～12/26，提前於 12/24 結算，共 3 筆）
       { date: "2026-12-22", id: "5626", desc: "B棟6F(X1-2Y7-8)偵煙式探測器(定址式)違反《各類場所消防安全設備設置標準》第 122 條第 3 款規定須距離牆壁或樑 60 公分以上--有缺失", days: "2天", type: "缺失", group: "new" },
       { date: "2026-12-23", id: "5647", desc: "B棟6F(X1-2Y7-8)偵煙式探測器(定址式)違反《各類場所消防安全設備設置標準》第 122 條第 3 款規定須距離牆壁或樑 60 公分以上--有缺失", days: "1天", type: "缺失", group: "new" },
-      { date: "2026-12-24", id: "5665", desc: "B棟6F(X1-2Y7-8)器具出口隨機抽查", days: "0天", type: "查驗", group: "new" }
+      { date: "2026-12-24", id: "5681", desc: "B棟R3F頂板放樣配管查驗", days: "0天", type: "查驗", group: "new" }
     ];
 
-    // ===== 2. 建立全部 288 筆資料（17 筆未結案 + 271 筆已結案） =====
+    // ===== 2. 建立全部 289 筆資料（14 筆未結案 + 275 筆已結案） =====
     function buildAllRecords() {
       const list = openRecords.map(r => ({
         date: r.date,
@@ -813,8 +811,9 @@
         status: "未結案"
       }));
 
-      // 代表性真實已結案關鍵文件編號
+      // 代表性已結案關鍵文件編號（22 筆）
       const knownClosed = [
+        { date: "2026-12-24", id: "5665", desc: "B棟6F(X1-2Y7-8)器具出口隨機抽查", status: "已結案" },
         { date: "2026-12-22", id: "5624", desc: "B棟8F(X1-2Y7-8)器具出口隨機抽查", status: "已結案" },
         { date: "2026-12-17", id: "5579", desc: "B棟8F(X1-2Y6-7)弱電線架連接片安裝錯誤（已複查結案）", status: "已結案" },
         { date: "2026-12-17", id: "5578", desc: "B棟8F(X1-2Y6-7)線架吊架固定件鏽蝕（已複查結案）", status: "已結案" },
@@ -822,7 +821,10 @@
         { date: "2026-12-15", id: "5549", desc: "B棟8F(X1-2Y7-8)弱電線架連接片與接地銅片安裝錯誤（已複查結案）", status: "已結案" },
         { date: "2026-12-15", id: "5548", desc: "B棟8F(X6-7Y6-7)弱電線架連接片與接地銅片安裝錯誤（已複查結案）", status: "已結案" },
         { date: "2026-12-15", id: "5547", desc: "B棟8F(X2-3Y6-7)電力線架連接片未安裝（已複查結案）", status: "已結案" },
+        { date: "2026-12-04", id: "5381", desc: "B棟6F(X6-7Y7-8)陽台給水配管固定間距不足（已複查結案）", status: "已結案" },
+        { date: "2026-11-27", id: "5289", desc: "B棟6F(X4-5Y6-7)廁所給水配管固定間距不足（已複查結案）", status: "已結案" },
         { date: "2026-11-27", id: "5288", desc: "B棟6F(X5-6Y6-7)電燈開關預埋盒遭混凝土澆置掩埋（已複查結案）", status: "已結案" },
+        { date: "2026-11-26", id: "5268", desc: "B棟5F(X8-9Y5-6)陽台給水配管固定間距不足（已複查結案）", status: "已結案" },
         { date: "2026-11-26", id: "5267", desc: "B棟5F(X9-10Y7-8)客廳插座石膏板開孔超出盒體邊緣形成破口（已複查結案）", status: "已結案" },
         { date: "2026-09-16", id: "3027", desc: "B棟6F SP及WP系統滿水試驗查驗", status: "已結案" },
         { date: "2026-09-15", id: "3021", desc: "電纜線托架材料進場查驗", status: "已結案" },
@@ -852,7 +854,7 @@
 
       const baseDate = new Date("2026-12-17");
       let nextId = 5591;
-      const targetClosed = 271;
+      const targetClosed = 275;
       let currentClosed = knownClosed.length;
 
       while (currentClosed < targetClosed) {
@@ -884,7 +886,6 @@
     const musicLabel = document.getElementById("musicLabel");
 
     let userPaused = false;
-    let isFading = false;
     let fadeInterval = null;
     let unlockListenersBound = false;
 
@@ -894,7 +895,7 @@
         musicLabel.textContent = "播放中｜暫停";
       } else {
         musicFab.classList.remove("playing");
-        musicLabel.textContent = "放心的地方｜播放";
+        musicLabel.textContent = "播放背景音樂";
       }
     }
 
@@ -915,7 +916,6 @@
           .then(() => {
             updateMusicUI(true);
             removeUnlockListeners();
-            isFading = true;
 
             const steps = 30;
             const stepTime = durationMs / steps;
@@ -928,7 +928,6 @@
                 if (!bgMusic.paused) bgMusic.volume = targetVol;
                 clearInterval(fadeInterval);
                 fadeInterval = null;
-                isFading = false;
               } else {
                 bgMusic.volume = Math.min(targetVol, currentVol);
               }
@@ -936,7 +935,6 @@
             return true;
           })
           .catch(() => {
-            // 若遭瀏覽器自動播放政策阻擋，掛載單次互動解鎖監聽
             updateMusicUI(false);
             bindUnlockListeners();
             return false;
@@ -945,13 +943,11 @@
       return Promise.resolve(false);
     }
 
-    // 首次互動解鎖（click、touchstart、wheel、keydown）
     function handleFirstInteraction(e) {
       if (userPaused) {
         removeUnlockListeners();
         return;
       }
-      // 若直接點擊的是音樂按鈕本身，交由按鈕自己的 toggle 處理
       if (e && e.target && e.target.closest && e.target.closest("#musicFab")) {
         return;
       }
@@ -976,7 +972,6 @@
       document.removeEventListener("keydown", handleFirstInteraction);
     }
 
-    // 左下角浮動圓鈕手動切換播放 / 暫停
     musicFab.addEventListener("click", (e) => {
       e.stopPropagation();
       if (bgMusic.paused) {
@@ -994,7 +989,6 @@
       }
     });
 
-    // 同步原生播放狀態事件
     bgMusic.addEventListener("play", () => updateMusicUI(true));
     bgMusic.addEventListener("pause", () => updateMusicUI(false));
 
@@ -1037,8 +1031,8 @@
       segClosed.style.strokeDasharray = "0 527.79";
       requestAnimationFrame(() => {
         setTimeout(() => {
-          segOpen.style.strokeDasharray = "31.15 527.79";
-          segClosed.style.strokeDasharray = "496.64 527.79";
+          segOpen.style.strokeDasharray = "25.57 527.79";
+          segClosed.style.strokeDasharray = "502.22 527.79";
         }, 90);
       });
 
@@ -1162,7 +1156,7 @@
           key: "high",
           title: "高優先｜逾 2 週",
           range: "12/06 以前",
-          count: 4,
+          count: 1,
           accent: "var(--color-high)",
           bg: "var(--color-high-bg)"
         },
@@ -1235,7 +1229,7 @@
       });
     }
 
-    // ===== 6. 渲染第 4 頁：未結案清單（17 筆） =====
+    // ===== 6. 渲染第 4 頁：未結案清單（共 14 筆） =====
     const openTableBody = document.getElementById("openTableBody");
     const openSearchInput = document.getElementById("openSearchInput");
     const openCountBadge = document.getElementById("openCountBadge");
@@ -1301,7 +1295,7 @@
 
     openSearchInput.addEventListener("input", e => renderOpenTable(e.target.value));
 
-    // ===== 7. 渲染第 5 頁：全部查驗資料互動篩選總表（288 筆） =====
+    // ===== 7. 渲染第 5 頁：全部查驗資料互動篩選總表（共 289 筆，每頁 12 筆） =====
     const allTableBody = document.getElementById("allTableBody");
     const allSearchInput = document.getElementById("allSearchInput");
     const allFilterTabs = document.getElementById("allFilterTabs");
@@ -1406,7 +1400,6 @@
       renderAllTable();
       prevBtn.disabled = true;
       animateKPI();
-      // 網頁載入完成時立即嘗試自動播放（若被瀏覽器阻擋則自動掛載首次互動解鎖）
       playWithFadeIn(0.45, 1500);
     });
   </script>
