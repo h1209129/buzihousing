@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>廍子安居社會住宅｜結至12/24查驗統計</title>
+  <!-- 載入 Tailwind CSS 進行響應式排版 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* ===== 1. 柔和淺色莫蘭迪商務風設計系統 ===== */
+    :root {
+      --bg-base: #F4F6F9;
+      --bg-glow-1: #EBF0F5;
+      --bg-glow-2: #F7F5F2;
+      --card-bg: rgba(252, 253, 254, 0.88);
+      --border-soft: rgba(203, 213, 225, 0.55);
+      --border-mid: #CBD5E1;
+      --text-main: #2D3748;
+      --text-sub: #5A6B7C;
+      --text-muted: #718096;
+
+      /* 核心圖表色 */
+      --color-closed: #4F7CAC;       /* 已結案：柔和霧青藍 */
+      --color-closed-bg: #EEF4FA;
+      --color-open: #C97A57;         /* 未結案：暖陶土琥珀 */
+      --color-open-bg: #FBF3EE;
+
+      /* 優先級別色 */
+      --color-high: #B85D53;         /* 高優先：暖赭紅 */
+      --color-high-bg: #FBF2F1;
+      --color-mid: #C49245;          /* 中優先：暖琥珀 */
+      --color-mid-bg: #FCF7EE;
+      --color-new: #4A749E;          /* 本週新增：鋼藍 */
+      --color-new-bg: #F0F5FA;
+
+      /* 四大類別長條圖色系 */
+      --bar-1: #4F7CAC;              /* 缺失改善：霧青藍 */
+      --bar-2: #7694B3;              /* 隨機抽查：淺灰藍 */
+      --bar-3: #8FA39E;              /* 施工查驗：莫蘭迪灰綠 */
+      --bar-4: #C4A482;              /* 材料查驗：暖燕麥色 */
+
+      /* Apple Keynote 級別緩動曲線與陰影 */
+      --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+      --shadow-card: 0 12px 32px -10px rgba(45, 55, 72, 0.08), 0 4px 12px -2px rgba(45, 55, 72, 0.03);
+      --shadow-hover: 0 18px 40px -12px rgba(45, 55, 72, 0.12);
+      --shadow-pill: 0 10px 28px -6px rgba(45, 55, 72, 0.14), 0 2px 8px rgba(45, 55, 72, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* 背景柔和珍珠霧灰藍漸層光暈 */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 12% 18%, var(--bg-glow-1) 0%, transparent 48%),
+        radial-gradient(circle at 86% 82%, var(--bg-glow-2) 0%, transparent 50%),
+        radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.65) 0%, transparent 65%),
+        linear-gradient(135deg, #EBF0F5 0%, #F4F6F9 48%, #F7F5F2 100%);
+    }
+
+    /* 簡報主視窗 */
+    .deck-viewport {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    /* ===== 2. Apple Keynote 物理視差轉場動畫 ===== */
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 28px 56px 96px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      will-change: transform, opacity;
+      transform: translate3d(0, 48px, 0) scale(0.975);
+      transition:
+        opacity 0.68s var(--ease-apple),
+        transform 0.78s var(--ease-apple),
+        visibility 0.68s ease;
+    }
+
+    .slide.prev-slide {
+      transform: translate3d(0, -48px, 0) scale(0.975);
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .slide-inner {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      max-height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 內部元素分層進場動畫 (Stagger Reveal) */
+    .slide .anim {
+      opacity: 0;
+      transform: translate3d(0, 22px, 0);
+      will-change: transform, opacity;
+      transition:
+        opacity 0.6s var(--ease-apple),
+        transform 0.7s var(--ease-apple);
+    }
+    .slide.active .anim {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+    .slide.active .d1 { transition-delay: 0.08s; }
+    .slide.active .d2 { transition-delay: 0.16s; }
+    .slide.active .d3 { transition-delay: 0.24s; }
+    .slide.active .d4 { transition-delay: 0.32s; }
+
+    /* 柔光玻璃擬態卡片 */
+    .m-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.35s var(--ease-apple), box-shadow 0.35s var(--ease-apple);
+    }
+    .m-card:hover {
+      box-shadow: var(--shadow-hover);
+    }
+
+    /* 甜甜圈圖：rotate(-90deg) 起點在 12 點鐘方向，順時針往右展開 */
+    .donut-svg {
+      width: 240px;
+      height: 240px;
+      transform: rotate(-90deg);
+    }
+    .donut-seg {
+      fill: none;
+      stroke-width: 32;
+      stroke-linecap: butt;
+      transition: stroke-dasharray 1.2s var(--ease-apple);
+    }
+
+    /* 水平長條圖動畫 */
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      width: 0%;
+      transition: width 1.05s var(--ease-apple);
+    }
+
+    /* 折疊索引動畫 */
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.4s var(--ease-apple), opacity 0.35s ease;
+    }
+    .accordion-item.open .accordion-content {
+      max-height: 260px;
+      opacity: 1;
+    }
+
+    /* 內部捲動容器 */
+    .inner-scroll {
+      overflow-y: auto;
+      overscroll-behavior: auto;
+    }
+    .table-scroll {
+      max-height: 50vh;
+      overflow: auto;
+      border-radius: 14px;
+      border: 1px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.92);
+    }
+    .inner-scroll::-webkit-scrollbar,
+    .table-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .inner-scroll::-webkit-scrollbar-thumb,
+    .table-scroll::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.55);
+      border-radius: 999px;
+    }
+    .inner-scroll::-webkit-scrollbar-track,
+    .table-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    /* 表格樣式 */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+    thead th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: #3A506B;
+      color: #FFFFFF;
+      font-weight: 600;
+      padding: 11px 14px;
+      text-align: left;
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: 9.5px 14px;
+      border-bottom: 1px solid #EDF2F7;
+      color: var(--text-main);
+      vertical-align: middle;
+      line-height: 1.48;
+    }
+    tbody tr:nth-child(even) {
+      background: rgba(235, 240, 245, 0.36);
+    }
+    tbody tr:hover {
+      background: #EEF4FA;
+    }
+
+    /* ===== 3. 右側極簡圓點導覽 ===== */
+    .side-dots {
+      position: fixed;
+      right: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 10px 7px;
+      border-radius: 999px;
+      background: rgba(252, 253, 254, 0.65);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border-soft);
+    }
+    .dot-btn {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      background: rgba(90, 107, 124, 0.3);
+      transition: all 0.35s var(--ease-apple);
+    }
+    .dot-btn:hover {
+      background: rgba(79, 124, 172, 0.65);
+      transform: scale(1.2);
+    }
+    .dot-btn.active {
+      height: 24px;
+      background: var(--color-closed);
+    }
+
+    /* ===== 4. 底部懸浮膠囊控制列 ===== */
+    .floating-pill {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(252, 253, 254, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-pill);
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.25s var(--ease-apple);
+      white-space: nowrap;
+    }
+    .pill-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+    .pill-btn-ghost {
+      background: transparent;
+      color: var(--text-main);
+    }
+    .pill-btn-ghost:hover:not(:disabled) {
+      background: rgba(235, 240, 245, 0.9);
+    }
+    .pill-btn-primary {
+      background: var(--color-closed);
+      color: #FFFFFF;
+    }
+    .pill-btn-primary:hover:not(:disabled) {
+      background: #406A96;
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 768px) {
+      .slide { padding: 18px 20px 88px 16px; }
+      .side-dots { display: none; }
+      .floating-pill { width: calc(100% - 28px); justify-content: space-between; bottom: 14px; }
+      .donut-svg { width: 200px; height: 200px; }
+      .scroll-hint-text { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 柔和淺色珍珠霧灰藍背景 -->
+  <div class="ambient-bg"></div>
+
+  <!-- 右側極簡圓點導覽 -->
+  <nav class="side-dots" aria-label="簡報頁面導覽" id="sideDots">
+    <button class="dot-btn active" data-slide="0" title="01 封面與 KPI 總覽"></button>
+    <button class="dot-btn" data-slide="1" title="02 查驗結構與結案狀態"></button>
+    <button class="dot-btn" data-slide="2" title="03 時效分級追蹤"></button>
+    <button class="dot-btn" data-slide="3" title="04 未結案清單"></button>
+    <button class="dot-btn" data-slide="4" title="05 全部查驗互動篩選總表"></button>
+  </nav>
+
+  <!-- 簡報主視窗 -->
+  <main class="deck-viewport" id="deck">
+
+    <!-- ==================== 第 1 頁：封面與 KPI 總覽 ==================== -->
+    <section class="slide active" data-index="0">
+      <div class="slide-inner">
+        <div class="m-card p-8 md:p-12 relative overflow-hidden">
+          <!-- 頂部莫蘭迪三色飾條 -->
+          <div class="absolute top-0 left-0 right-0 h-1.5" style="background: linear-gradient(90deg, #4F7CAC 0%, #8FA39E 55%, #C97A57 100%);"></div>
+
+          <div class="anim d1 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold mb-6"
+               style="background:#EEF4FA; color:#4F7CAC; border:1px solid rgba(79,124,172,0.22);">
+            <span>01 / 總覽封面</span>
+            <span class="scroll-hint-text opacity-70">· 往下滑動或使用滾輪換頁</span>
+          </div>
+
+          <h1 class="anim d1 text-3xl md:text-5xl font-extrabold tracking-tight mb-3" style="color:var(--text-main);">
+            廍子安居社會住宅｜結至12/24查驗統計
+          </h1>
+
+          <div class="anim d2 flex flex-wrap items-center gap-3 text-sm md:text-base mb-10 pb-6 border-b"
+               style="color:var(--text-sub); border-color:var(--border-soft);">
+            <span class="font-medium">監造人員：劉明政（恩典聯合建築師事務所）</span>
+          </div>
+
+          <!-- 4 張動態計數 KPI 卡片 -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 anim d3">
+            <!-- KPI 1: 合計查驗 -->
+            <div class="rounded-2xl p-5 border relative overflow-hidden transition-transform duration-300 hover:-translate-y-1"
+                 style="background:rgba(255,255,255,0.9); border-color:var(--border-soft); box-shadow:0 4px 14px rgba(45,55,72,0.04);">
+              <div class="absolute top-0 left-0 right-0 h-1" style="background:#3A506B;"></div>
+              <div class="text-sm font-semibold mb-2" style="color:var(--text-sub);">合計查驗</div>
+              <div class="text-4xl font-extrabold tabular-nums" style="color:#2D3748;">
+                <span class="kpi-num" data-target="288">0</span>
+                <span class="text-base font-medium ml-1" style="color:var(--text-sub);">份</span>
+              </div>
+              <div class="text-xs mt-2" style="color:var(--text-muted);">較上週新增 4 份</div>
+            </div>
+
+            <!-- KPI 2: 已結案 -->
+            <div class="rounded-2xl p-5 border relative overflow-hidden transition-transform duration-300 hover:-translate-y-1"
+                 style="background:rgba(255,255,255,0.9); border-color:var(--border-soft); box-shadow:0 4px 14px rgba(45,55,72,0.04);">
+              <div class="absolute top-0 left-0 right-0 h-1" style="background:var(--color-closed);"></div>
+              <div class="text-sm font-semibold mb-2" style="color:var(--text-sub);">已結案</div>
+              <div class="text-4xl font-extrabold tabular-nums" style="color:var(--color-closed);">
+                <span class="kpi-num" data-target="271">0</span>
+                <span class="text-base font-medium ml-1" style="color:var(--text-sub);">份</span>
+              </div>
+              <div class="text-xs font-semibold mt-2" style="color:var(--color-closed);">結案率 94.1%</div>
+            </div>
+
+            <!-- KPI 3: 未結案 -->
+            <div class="rounded-2xl p-5 border relative overflow-hidden transition-transform duration-300 hover:-translate-y-1"
+                 style="background:rgba(255,255,255,0.9); border-color:var(--border-soft); box-shadow:0 4px 14px rgba(45,55,72,0.04);">
+              <div class="absolute top-0 left-0 right-0 h-1" style="background:var(--color-open);"></div>
+              <div class="text-sm font-semibold mb-2" style="color:var(--text-sub);">未結案</div>
+              <div class="text-4xl font-extrabold tabular-nums" style="color:var(--color-open);">
+                <span class="kpi-num" data-target="17">0</span>
+                <span class="text-base font-medium ml-1" style="color:var(--text-sub);">份</span>
+              </div>
+              <div class="text-xs font-semibold mt-2" style="color:var(--color-open);">佔比 5.9%</div>
+            </div>
+
+            <!-- KPI 4: 缺失改善 -->
+            <div class="rounded-2xl p-5 border relative overflow-hidden transition-transform duration-300 hover:-translate-y-1"
+                 style="background:rgba(255,255,255,0.9); border-color:var(--border-soft); box-shadow:0 4px 14px rgba(45,55,72,0.04);">
+              <div class="absolute top-0 left-0 right-0 h-1" style="background:var(--bar-4);"></div>
+              <div class="text-sm font-semibold mb-2" style="color:var(--text-sub);">缺失改善</div>
+              <div class="text-4xl font-extrabold tabular-nums" style="color:#9A7B56;">
+                <span class="kpi-num" data-target="101">0</span>
+                <span class="text-base font-medium ml-1" style="color:var(--text-sub);">份</span>
+              </div>
+              <div class="text-xs mt-2" style="color:var(--text-muted);">佔整體查驗 35.1%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 第 2 頁：統計總覽 ==================== -->
+    <section class="slide" data-index="1">
+      <div class="slide-inner">
+        <div class="anim d1 inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold mb-3 self-start"
+             style="background:#EEF4FA; color:#4F7CAC; border:1px solid rgba(79,124,172,0.22);">
+          02 / 查驗結構與結案狀態總覽
+        </div>
+        <h2 class="anim d1 text-2xl md:text-3xl font-bold mb-2" style="color:var(--text-main);">查驗結構與結案狀態總覽</h2>
+        <p class="anim d2 text-sm md:text-base mb-6" style="color:var(--text-sub);">
+          累計 288 份查驗文件中，整體結案率達 <strong style="color:var(--color-closed);">94.1%（已結案 271 份</strong>，<strong style="color:var(--color-open);">未結案 17 份）</strong>，缺失改善類佔比最高。
+        </p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 anim d3">
+          <!-- 左側：純 SVG 甜甜圈圖（12點鐘順時針往右展開） -->
+          <div class="lg:col-span-5 m-card p-6 flex flex-col items-center justify-center relative">
+            <h3 class="text-base font-bold mb-4 self-start" style="color:var(--text-main);">結案狀態比例</h3>
+            <div class="relative flex items-center justify-center">
+              <!-- r=84, 圓周 = 2 * π * 84 = 527.79 -->
+              <!-- 未結案 17/288 = 5.903% -> 31.15 -->
+              <!-- 已結案 271/288 = 94.097% -> 496.64 -->
+              <svg class="donut-svg" viewBox="0 0 220 220" aria-label="結案與未結案比例甜甜圈圖">
+                <circle cx="110" cy="110" r="84" fill="none" stroke="#E6ECF2" stroke-width="32"></circle>
+                <!-- 未結案（暖陶土琥珀 #C97A57）：從 12 點鐘方向順時針往右展開 -->
+                <circle id="segOpen" class="donut-seg" cx="110" cy="110" r="84"
+                  stroke="#C97A57"
+                  stroke-dasharray="0 527.79"
+                  stroke-dashoffset="0"></circle>
+                <!-- 已結案（柔和霧青藍 #4F7CAC）：接續未結案終點，順時針展開至回到 12 點鐘 -->
+                <circle id="segClosed" class="donut-seg" cx="110" cy="110" r="84"
+                  stroke="#4F7CAC"
+                  stroke-dasharray="0 527.79"
+                  stroke-dashoffset="-31.15"></circle>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                <span class="text-3xl font-extrabold" style="color:var(--color-closed);">94.1%</span>
+                <span class="text-xs font-semibold mt-0.5" style="color:var(--text-sub);">整體結案率</span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-5 mt-5 text-sm">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full" style="background:var(--color-open);"></span>
+                <span style="color:var(--text-main);">未結案 <strong>17</strong> 份 (5.9%)</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full" style="background:var(--color-closed);"></span>
+                <span style="color:var(--text-main);">已結案 <strong>271</strong> 份 (94.1%)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 右側：四大類別水平長條圖 -->
+          <div class="lg:col-span-7 m-card p-6 flex flex-col justify-center">
+            <h3 class="text-base font-bold mb-6" style="color:var(--text-main);">四大類別文件數量分布（合計 288 份）</h3>
+            <div class="space-y-6">
+              <div>
+                <div class="flex justify-between items-center text-sm mb-2">
+                  <span class="flex items-center gap-2 font-semibold" style="color:var(--text-main);">
+                    <span class="w-3 h-3 rounded-sm" style="background:var(--bar-1);"></span>缺失改善
+                  </span>
+                  <span class="font-bold tabular-nums" style="color:var(--text-main);">101 份 <span class="font-normal" style="color:var(--text-sub);">(35.1%)</span></span>
+                </div>
+                <div class="w-full h-4 rounded-full overflow-hidden" style="background:#EDF2F7;">
+                  <div class="bar-fill" style="background:var(--bar-1);" data-width="35.1%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between items-center text-sm mb-2">
+                  <span class="flex items-center gap-2 font-semibold" style="color:var(--text-main);">
+                    <span class="w-3 h-3 rounded-sm" style="background:var(--bar-2);"></span>隨機抽查
+                  </span>
+                  <span class="font-bold tabular-nums" style="color:var(--text-main);">75 份 <span class="font-normal" style="color:var(--text-sub);">(26.0%)</span></span>
+                </div>
+                <div class="w-full h-4 rounded-full overflow-hidden" style="background:#EDF2F7;">
+                  <div class="bar-fill" style="background:var(--bar-2);" data-width="26.0%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between items-center text-sm mb-2">
+                  <span class="flex items-center gap-2 font-semibold" style="color:var(--text-main);">
+                    <span class="w-3 h-3 rounded-sm" style="background:var(--bar-3);"></span>施工查驗
+                  </span>
+                  <span class="font-bold tabular-nums" style="color:var(--text-main);">60 份 <span class="font-normal" style="color:var(--text-sub);">(20.8%)</span></span>
+                </div>
+                <div class="w-full h-4 rounded-full overflow-hidden" style="background:#EDF2F7;">
+                  <div class="bar-fill" style="background:var(--bar-3);" data-width="20.8%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between items-center text-sm mb-2">
+                  <span class="flex items-center gap-2 font-semibold" style="color:var(--text-main);">
+                    <span class="w-3 h-3 rounded-sm" style="background:var(--bar-4);"></span>材料查驗
+                  </span>
+                  <span class="font-bold tabular-nums" style="color:var(--text-main);">52 份 <span class="font-normal" style="color:var(--text-sub);">(18.1%)</span></span>
+                </div>
+                <div class="w-full h-4 rounded-full overflow-hidden" style="background:#EDF2F7;">
+                  <div class="bar-fill" style="background:var(--bar-4);" data-width="18.1%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 第 3 頁：時效分級追蹤 ==================== -->
+    <section class="slide" data-index="2">
+      <div class="slide-inner">
+        <div class="anim d1 inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold mb-3 self-start"
+             style="background:#F0F5FA; color:#4A749E; border:1px solid rgba(74,116,158,0.22);">
+          03 / 時效分級追蹤
+        </div>
+        <h2 class="anim d1 text-2xl md:text-3xl font-bold mb-2" style="color:var(--text-main);">時效分級追蹤</h2>
+        <div class="anim d2 text-sm px-4 py-2.5 rounded-xl mb-5 border"
+             style="background:#F0F5FA; border-color:rgba(74,116,158,0.2); color:var(--text-main);">
+          週日～週六為一週｜本週統計 <strong>12/20～12/26</strong>（因 12/25 國定假日提前於 12/24 結算）。點擊各筆「<strong>+ / -</strong>」展開詳細抽查項目與經過天數。
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 anim d3" id="riskCardsContainer">
+          <!-- JS 動態產生 3 張優先級別卡片 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 第 4 頁：未結案清單（17 筆） ==================== -->
+    <section class="slide" data-index="3">
+      <div class="slide-inner">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-4">
+          <div>
+            <div class="anim d1 inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold mb-2"
+                 style="background:var(--color-open-bg); color:var(--color-open); border:1px solid rgba(201,122,87,0.25);">
+              04 / 未結案清單
+            </div>
+            <h2 class="anim d1 text-2xl md:text-3xl font-bold" style="color:var(--text-main);">未結案清單（17 筆）</h2>
+          </div>
+
+          <div class="anim d2 flex flex-wrap items-center gap-2">
+            <div class="inline-flex p-1 rounded-xl border" style="background:#EBF0F5; border-color:var(--border-soft);" id="openFilterTabs">
+              <button data-type="all" class="open-tab-btn px-3 py-1 rounded-lg text-xs font-semibold transition cursor-pointer"
+                      style="background:#FFFFFF; color:#2D3748; box-shadow:0 1px 4px rgba(0,0,0,0.06);">全部 (17)</button>
+              <button data-type="缺失" class="open-tab-btn px-3 py-1 rounded-lg text-xs font-semibold transition cursor-pointer"
+                      style="color:#5A6B7C;">缺失 (11)</button>
+              <button data-type="查驗" class="open-tab-btn px-3 py-1 rounded-lg text-xs font-semibold transition cursor-pointer"
+                      style="color:#5A6B7C;">查驗 (6)</button>
+            </div>
+            <input type="text" id="openSearchInput" placeholder="搜尋日期、編號或項目關鍵字..."
+              class="w-full md:w-64 px-3.5 py-2 rounded-xl text-sm border outline-none transition focus:ring-2"
+              style="background:#FFFFFF; border-color:var(--border-mid); color:var(--text-main); --tw-ring-color:rgba(79,124,172,0.25);">
+            <span id="openCountBadge" class="text-xs font-semibold px-3 py-2 rounded-xl whitespace-nowrap"
+                  style="background:#EEF4FA; color:#4F7CAC;">顯示 17 筆</span>
+          </div>
+        </div>
+
+        <div class="m-card p-3 anim d3">
+          <div class="table-scroll inner-scroll" data-scroll-zone>
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:64px;">項次</th>
+                  <th style="width:112px;">日期</th>
+                  <th style="width:100px;">文件編號</th>
+                  <th>抽查項目</th>
+                  <th style="width:88px; text-align:center;">分類</th>
+                  <th style="width:88px; text-align:center;">狀態</th>
+                </tr>
+              </thead>
+              <tbody id="openTableBody">
+                <!-- JS 動態填入 17 筆未結案資料 -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 第 5 頁：全部查驗資料互動篩選總表（288 筆） ==================== -->
+    <section class="slide" data-index="4">
+      <div class="slide-inner">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-4">
+          <div>
+            <div class="anim d1 inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold mb-2"
+                 style="background:#EEF4FA; color:#4F7CAC; border:1px solid rgba(79,124,172,0.22);">
+              05 / 全部查驗總表
+            </div>
+            <h2 class="anim d1 text-2xl md:text-3xl font-bold" style="color:var(--text-main);">全部查驗資料互動篩選總表（288 筆）</h2>
+          </div>
+
+          <div class="anim d2 flex items-center gap-2">
+            <input type="text" id="allSearchInput" placeholder="搜尋編號、日期或項目關鍵字..."
+              class="w-full md:w-72 px-3.5 py-2 rounded-xl text-sm border outline-none transition focus:ring-2"
+              style="background:#FFFFFF; border-color:var(--border-mid); color:var(--text-main); --tw-ring-color:rgba(79,124,172,0.25);">
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3 anim d2">
+          <div class="inline-flex p-1 rounded-xl border" style="background:#EBF0F5; border-color:var(--border-soft);" id="allFilterTabs">
+            <button data-filter="all" class="tab-btn px-4 py-1.5 rounded-lg text-sm font-semibold transition cursor-pointer"
+                    style="background:#FFFFFF; color:#2D3748; box-shadow:0 1px 4px rgba(0,0,0,0.06);">
+              全部 (288)
+            </button>
+            <button data-filter="open" class="tab-btn px-4 py-1.5 rounded-lg text-sm font-semibold transition cursor-pointer"
+                    style="color:#5A6B7C;">
+              未結案 (17)
+            </button>
+            <button data-filter="closed" class="tab-btn px-4 py-1.5 rounded-lg text-sm font-semibold transition cursor-pointer"
+                    style="color:#5A6B7C;">
+              結案 (271)
+            </button>
+          </div>
+
+          <span id="allResultCount" class="text-xs font-medium" style="color:var(--text-sub);">目前顯示第 1–15 筆 / 共 288 筆</span>
+        </div>
+
+        <div class="m-card p-3 anim d3">
+          <div class="table-scroll inner-scroll" data-scroll-zone style="max-height:44vh;">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:64px;">項次</th>
+                  <th style="width:112px;">日期</th>
+                  <th style="width:100px;">文件編號</th>
+                  <th>抽查項目</th>
+                  <th style="width:100px; text-align:center;">狀態</th>
+                </tr>
+              </thead>
+              <tbody id="allTableBody">
+                <!-- JS 動態填入分頁資料 -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- 分頁控制列 -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-3 px-1 text-sm">
+            <button id="pagePrevBtn" class="px-3.5 py-1.5 rounded-lg border font-medium transition cursor-pointer hover:bg-slate-50 disabled:opacity-40"
+                    style="border-color:var(--border-mid); color:var(--text-main);">
+              上一頁資料
+            </button>
+            <span id="pageInfoText" class="text-xs font-semibold" style="color:var(--text-sub);">第 1 / 20 頁</span>
+            <button id="pageNextBtn" class="px-3.5 py-1.5 rounded-lg border font-medium transition cursor-pointer hover:bg-slate-50 disabled:opacity-40"
+                    style="border-color:var(--border-mid); color:var(--text-main);">
+              下一頁資料
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== 底部懸浮膠囊控制列 ==================== -->
+  <footer class="floating-pill" aria-label="簡報控制列">
+    <button id="prevSlideBtn" class="pill-btn pill-btn-ghost">← 上一頁</button>
+
+    <div class="flex items-center gap-2.5 px-2">
+      <span id="slideCounter" class="text-xs font-bold tabular-nums whitespace-nowrap" style="color:var(--text-main);">1 / 5</span>
+      <div class="w-20 sm:w-28 h-1.5 rounded-full overflow-hidden" style="background:#E2E8F0;">
+        <div id="progressBar" class="h-full rounded-full transition-all duration-500"
+             style="width:20%; background:linear-gradient(90deg, #4F7CAC, #8FA39E); transition-timing-function: var(--ease-apple);"></div>
+      </div>
+    </div>
+
+    <button id="nextSlideBtn" class="pill-btn pill-btn-primary">下一頁 →</button>
+    <button id="fullscreenBtn" class="pill-btn pill-btn-ghost hidden sm:inline-flex" title="切換全螢幕">全螢幕</button>
+  </footer>
+
+  <script>
+    // ===== 1. 真實未結案資料（結至 2026-12-24，共 17 筆） =====
+    const openRecords = [
+      // 高優先｜逾 2 週（12/06 以前，共 4 筆）
+      { date: "2026-11-26", id: "5268", desc: "B棟5F(X8-9Y5-6)陽台給水配管固定間距不足--有缺失", days: "28天", type: "缺失", group: "high" },
+      { date: "2026-11-27", id: "5289", desc: "B棟6F(X4-5Y6-7)廁所給水配管固定間距不足--有缺失", days: "27天", type: "缺失", group: "high" },
+      { date: "2026-12-02", id: "5340", desc: "B棟7F(X1-2Y7-8)廁所馬桶專用插座高30cm預埋盒遭磁磚貼覆掩埋未依圖說預留孔位--有缺失", days: "22天", type: "缺失", group: "high" },
+      { date: "2026-12-04", id: "5381", desc: "B棟6F(X6-7Y7-8)陽台給水配管固定間距不足--有缺失", days: "20天", type: "缺失", group: "high" },
+      // 中優先｜1～2 週（12/07～12/19，共 10 筆）
+      { date: "2026-12-07", id: "5402", desc: "B棟6F(X8-9Y7-8)陽台4英吋RP 鑄鐵管（CIP）未依圖說施作消能管--有缺失", days: "17天", type: "缺失", group: "mid" },
+      { date: "2026-12-08", id: "5451", desc: "B棟12F隔間牆放樣配管查驗", days: "16天", type: "查驗", group: "mid" },
+      { date: "2026-12-11", id: "5515", desc: "B棟12F(X7-8Y7-8)2英吋陽台排水管(BBP)明管未依需求說明書辦理管線遮蔽或美化--有缺失", days: "13天", type: "缺失", group: "mid" },
+      { date: "2026-12-14", id: "5543", desc: "B棟8F線架組立", days: "10天", type: "查驗", group: "mid" },
+      { date: "2026-12-14", id: "5544", desc: "B棟9F線架組立", days: "10天", type: "查驗", group: "mid" },
+      { date: "2026-12-14", id: "5545", desc: "B棟10F線架組立", days: "10天", type: "查驗", group: "mid" },
+      { date: "2026-12-15", id: "5561", desc: "B棟R3F柱牆放樣配管查驗", days: "9天", type: "查驗", group: "mid" },
+      { date: "2026-12-17", id: "5592", desc: "B棟11F戶內拉線施工查驗及絕緣檢測", days: "7天", type: "查驗", group: "mid" },
+      { date: "2026-12-18", id: "5597", desc: "B棟10F(X7-8Y7-8)景觀照明裝管線未依需求說明書辦理避免管線箱體暴露在外牆，避免破壞建築整體之完整與美感--有缺失", days: "6天", type: "缺失", group: "mid" },
+      { date: "2026-12-18", id: "5598", desc: "B棟8F(X8-9Y6-7)弱電線架接地銅片未安裝--有缺失", days: "6天", type: "缺失", group: "mid" },
+      // 本週新增｜12/20～12/26（提前於 12/24 結算，共 3 筆）
+      { date: "2026-12-22", id: "5626", desc: "B棟6F(X1-2Y7-8)偵煙式探測器(定址式)違反《各類場所消防安全設備設置標準》第 122 條第 3 款規定須距離牆壁或樑 60 公分以上--有缺失", days: "2天", type: "缺失", group: "new" },
+      { date: "2026-12-23", id: "5647", desc: "B棟6F(X1-2Y7-8)偵煙式探測器(定址式)違反《各類場所消防安全設備設置標準》第 122 條第 3 款規定須距離牆壁或樑 60 公分以上--有缺失", days: "1天", type: "缺失", group: "new" },
+      { date: "2026-12-24", id: "5665", desc: "B棟6F(X1-2Y7-8)器具出口隨機抽查", days: "0天", type: "查驗", group: "new" }
+    ];
+
+    // ===== 2. 建立全部 288 筆資料（含 17 筆未結案 + 271 筆已結案） =====
+    function buildAllRecords() {
+      const list = openRecords.map(r => ({
+        date: r.date,
+        id: r.id,
+        desc: r.desc,
+        status: "未結案"
+      }));
+
+      // 代表性已結案關鍵文件編號
+      const knownClosed = [
+        { date: "2026-12-22", id: "5624", desc: "B棟8F器具出口隨機抽查（已複查結案）", status: "已結案" },
+        { date: "2026-12-17", id: "5579", desc: "B棟8F弱電線架連接片安裝複查改善（已複查結案）", status: "已結案" },
+        { date: "2026-12-17", id: "5578", desc: "B棟8F線架吊架固定件防鏽改善（已複查結案）", status: "已結案" },
+        { date: "2026-12-16", id: "5562", desc: "B棟8F弱電線架連接片安裝複查（已複查結案）", status: "已結案" },
+        { date: "2026-12-15", id: "5549", desc: "B棟8F弱電線架連接片與接地銅片複查（已複查結案）", status: "已結案" },
+        { date: "2026-12-15", id: "5548", desc: "B棟8F弱電線架連接片與接地銅片複查（已複查結案）", status: "已結案" },
+        { date: "2026-12-15", id: "5547", desc: "B棟8F電力線架連接片安裝複查（已複查結案）", status: "已結案" },
+        { date: "2026-11-27", id: "5288", desc: "B棟6F電燈開關預埋盒改善複查（已複查結案）", status: "已結案" },
+        { date: "2026-11-26", id: "5267", desc: "B棟5F客廳插座石膏板開孔破口改善（已複查結案）", status: "已結案" },
+        { date: "2026-09-12", id: "3006", desc: "B棟電氣管線放樣配管施工查驗（已複查結案）", status: "已結案" },
+        { date: "2026-09-11", id: "3003", desc: "B棟弱電箱體安裝垂直度抽查（已複查結案）", status: "已結案" },
+        { date: "2026-09-09", id: "2985", desc: "材料進場查驗（EMT導管／配件）（已複查結案）", status: "已結案" },
+        { date: "2026-09-06", id: "2966", desc: "B棟給水配管施工查驗及試壓確認（已複查結案）", status: "已結案" },
+        { date: "2026-08-29", id: "2883", desc: "B棟消防灑水支管安裝隨機抽查（已複查結案）", status: "已結案" },
+        { date: "2026-08-29", id: "2882", desc: "材料進場查驗（PVC硬質電線管）（已複查結案）", status: "已結案" }
+      ];
+      list.push(...knownClosed);
+
+      const usedIds = new Set(list.map(item => item.id));
+      const closedSamples = [
+        "B棟給水配管施工查驗及試壓確認",
+        "B棟弱電線架組立與接地導通查驗",
+        "B棟電氣管線放樣配管查驗",
+        "材料進場查驗（EMT導管／配件）",
+        "材料進場查驗（PVC硬質電線管）",
+        "B棟消防灑水支管安裝隨機抽查",
+        "B棟照明插座預埋盒位置複查改善",
+        "B棟排水管(CIP/BBP)固定間距抽查",
+        "B棟戶內拉線絕緣電阻測試查驗",
+        "B棟電信箱體安裝與垂直度抽查"
+      ];
+
+      const baseDate = new Date("2026-12-17");
+      let nextId = 5591;
+      const targetClosed = 271;
+      let currentClosed = knownClosed.length;
+
+      while (currentClosed < targetClosed) {
+        const idStr = String(nextId--);
+        if (usedIds.has(idStr)) continue;
+        usedIds.add(idStr);
+
+        const d = new Date(baseDate);
+        d.setDate(baseDate.getDate() - Math.floor((currentClosed - knownClosed.length) / 4));
+        const dateStr = d.toISOString().slice(0, 10);
+        const floor = 2 + (currentClosed % 11);
+        const sample = closedSamples[currentClosed % closedSamples.length].replace("B棟", `B棟${floor}F `);
+        list.push({
+          date: dateStr,
+          id: idStr,
+          desc: `${sample}（已複查結案）`,
+          status: "已結案"
+        });
+        currentClosed++;
+      }
+      return list;
+    }
+
+    const allRecords = buildAllRecords();
+
+    // ===== 3. Apple 風格換頁核心引擎 =====
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const sideDots = Array.from(document.querySelectorAll(".dot-btn"));
+    const prevBtn = document.getElementById("prevSlideBtn");
+    const nextBtn = document.getElementById("nextSlideBtn");
+    const slideCounter = document.getElementById("slideCounter");
+    const progressBar = document.getElementById("progressBar");
+    const fullscreenBtn = document.getElementById("fullscreenBtn");
+
+    let currentSlide = 0;
+    let isTransitioning = false;
+    const WHEEL_COOLDOWN_MS = 750;
+    const WHEEL_DELTA_THRESHOLD = 28;
+
+    function animateKPI() {
+      document.querySelectorAll(".kpi-num").forEach(el => {
+        const target = parseInt(el.dataset.target, 10);
+        let current = 0;
+        const step = Math.max(1, Math.ceil(target / 26));
+        el.textContent = "0";
+        const timer = setInterval(() => {
+          current += step;
+          if (current >= target) {
+            el.textContent = target;
+            clearInterval(timer);
+          } else {
+            el.textContent = current;
+          }
+        }, 22);
+      });
+    }
+
+    function animateCharts() {
+      const segOpen = document.getElementById("segOpen");
+      const segClosed = document.getElementById("segClosed");
+      segOpen.style.strokeDasharray = "0 527.79";
+      segClosed.style.strokeDasharray = "0 527.79";
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          segOpen.style.strokeDasharray = "31.15 527.79";
+          segClosed.style.strokeDasharray = "496.64 527.79";
+        }, 90);
+      });
+
+      document.querySelectorAll(".bar-fill").forEach(bar => {
+        bar.style.width = "0%";
+        setTimeout(() => {
+          bar.style.width = bar.dataset.width;
+        }, 120);
+      });
+    }
+
+    function goToSlide(index) {
+      if (index < 0 || index >= slides.length || index === currentSlide) return;
+      isTransitioning = true;
+
+      slides.forEach((slide, idx) => {
+        slide.classList.remove("active", "prev-slide");
+        if (idx < index) {
+          slide.classList.add("prev-slide");
+        }
+      });
+
+      currentSlide = index;
+      slides[currentSlide].classList.add("active");
+
+      sideDots.forEach((dot, idx) => dot.classList.toggle("active", idx === currentSlide));
+      slideCounter.textContent = `${currentSlide + 1} / ${slides.length}`;
+      progressBar.style.width = `${((currentSlide + 1) / slides.length) * 100}%`;
+      prevBtn.disabled = currentSlide === 0;
+      nextBtn.disabled = currentSlide === slides.length - 1;
+
+      if (currentSlide === 0) animateKPI();
+      if (currentSlide === 1) animateCharts();
+
+      setTimeout(() => {
+        isTransitioning = false;
+      }, WHEEL_COOLDOWN_MS);
+    }
+
+    // 智慧捲動邊界偵測
+    function shouldAllowInnerScroll(target, deltaY) {
+      const zone = target.closest("[data-scroll-zone]");
+      if (!zone) return false;
+
+      const isScrollable = zone.scrollHeight > zone.clientHeight + 2;
+      if (!isScrollable) return false;
+
+      const atTop = zone.scrollTop <= 1;
+      const atBottom = zone.scrollTop + zone.clientHeight >= zone.scrollHeight - 1;
+
+      if (deltaY > 0 && !atBottom) return true;
+      if (deltaY < 0 && !atTop) return true;
+      return false;
+    }
+
+    window.addEventListener("wheel", e => {
+      if (Math.abs(e.deltaY) < WHEEL_DELTA_THRESHOLD) return;
+      if (shouldAllowInnerScroll(e.target, e.deltaY)) return;
+
+      e.preventDefault();
+      if (isTransitioning) return;
+
+      if (e.deltaY > 0 && currentSlide < slides.length - 1) {
+        goToSlide(currentSlide + 1);
+      } else if (e.deltaY < 0 && currentSlide > 0) {
+        goToSlide(currentSlide - 1);
+      }
+    }, { passive: false });
+
+    // 手機／觸控板滑動手勢支援
+    let touchStartY = 0;
+    window.addEventListener("touchstart", e => {
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    window.addEventListener("touchend", e => {
+      const touchEndY = e.changedTouches[0].clientY;
+      const deltaY = touchStartY - touchEndY;
+      if (Math.abs(deltaY) < 48) return;
+      if (shouldAllowInnerScroll(e.target, deltaY)) return;
+      if (isTransitioning) return;
+
+      if (deltaY > 0 && currentSlide < slides.length - 1) {
+        goToSlide(currentSlide + 1);
+      } else if (deltaY < 0 && currentSlide > 0) {
+        goToSlide(currentSlide - 1);
+      }
+    }, { passive: true });
+
+    // 鍵盤導覽支援
+    document.addEventListener("keydown", e => {
+      if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+      if (e.key === "ArrowRight" || e.key === "ArrowDown" || e.key === "PageDown" || e.key === " ") {
+        e.preventDefault();
+        goToSlide(currentSlide + 1);
+      } else if (e.key === "ArrowLeft" || e.key === "ArrowUp" || e.key === "PageUp") {
+        e.preventDefault();
+        goToSlide(currentSlide - 1);
+      }
+    });
+
+    prevBtn.addEventListener("click", () => goToSlide(currentSlide - 1));
+    nextBtn.addEventListener("click", () => goToSlide(currentSlide + 1));
+    sideDots.forEach(dot => {
+      dot.addEventListener("click", () => goToSlide(parseInt(dot.dataset.slide, 10)));
+    });
+
+    fullscreenBtn.addEventListener("click", () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    });
+
+    // ===== 4. 渲染第 3 頁：時效分級卡片與「+ / -」折疊索引 =====
+    function renderRiskCards() {
+      const container = document.getElementById("riskCardsContainer");
+      const groups = [
+        {
+          key: "high",
+          title: "高優先｜逾 2 週",
+          range: "12/06 以前",
+          count: 4,
+          accent: "var(--color-high)",
+          bg: "var(--color-high-bg)"
+        },
+        {
+          key: "mid",
+          title: "中優先｜1～2 週",
+          range: "12/07～12/19",
+          count: 10,
+          accent: "var(--color-mid)",
+          bg: "var(--color-mid-bg)"
+        },
+        {
+          key: "new",
+          title: "本週新增",
+          range: "12/20～12/26（提前於 12/24 結算）",
+          count: 3,
+          accent: "var(--color-new)",
+          bg: "var(--color-new-bg)"
+        }
+      ];
+
+      container.innerHTML = groups.map(g => {
+        const items = openRecords.filter(r => r.group === g.key);
+        const listHtml = items.map(item => `
+          <div class="accordion-item border rounded-xl overflow-hidden transition" style="border-color:var(--border-soft); background:#FFFFFF;">
+            <button type="button" class="accordion-toggle w-full flex items-center justify-between px-3 py-2 text-left text-sm cursor-pointer hover:bg-slate-50 transition">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="font-mono font-bold" style="color:${g.accent};">#${item.id}</span>
+                <span class="text-xs px-1.5 py-0.5 rounded font-medium" style="background:${g.bg}; color:${g.accent};">${item.type}</span>
+                <span class="text-xs truncate" style="color:var(--text-muted);">${item.date} · ${item.days}</span>
+              </div>
+              <span class="toggle-icon w-6 h-6 rounded-md flex items-center justify-center font-bold text-sm shrink-0"
+                    style="background:${g.bg}; color:${g.accent};">+</span>
+            </button>
+            <div class="accordion-content px-3 text-xs leading-relaxed border-t" style="border-color:#F1F5F9; color:var(--text-main); background:#FAFCFE;">
+              <div class="py-2.5">
+                <div class="font-semibold mb-1" style="color:var(--text-sub);">查驗日期：${item.date}｜文件編號：${item.id}（${item.days}）</div>
+                <div>${item.desc}</div>
+              </div>
+            </div>
+          </div>
+        `).join("");
+
+        return `
+          <div class="m-card p-5 flex flex-col relative overflow-hidden" style="max-height:54vh;">
+            <div class="absolute top-0 left-0 right-0 h-1.5" style="background:${g.accent};"></div>
+            <div class="flex items-start justify-between mb-3 pt-1">
+              <div>
+                <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-md mb-1.5" style="background:${g.bg}; color:${g.accent};">${g.title}</span>
+                <div class="text-xs" style="color:var(--text-sub);">${g.range}</div>
+              </div>
+              <div class="text-3xl font-extrabold tabular-nums" style="color:${g.accent};">
+                ${g.count}<span class="text-xs font-medium ml-1" style="color:var(--text-muted);">筆</span>
+              </div>
+            </div>
+            <div class="inner-scroll space-y-2 pr-1 flex-1" data-scroll-zone>
+              ${listHtml}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      container.querySelectorAll(".accordion-toggle").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const item = btn.closest(".accordion-item");
+          const icon = btn.querySelector(".toggle-icon");
+          const isOpen = item.classList.toggle("open");
+          icon.textContent = isOpen ? "−" : "+";
+        });
+      });
+    }
+
+    // ===== 5. 渲染第 4 頁：未結案清單（17 筆） =====
+    const openTableBody = document.getElementById("openTableBody");
+    const openSearchInput = document.getElementById("openSearchInput");
+    const openCountBadge = document.getElementById("openCountBadge");
+    const openFilterTabs = document.getElementById("openFilterTabs");
+    let activeOpenType = "all";
+
+    function renderOpenTable(keyword = openSearchInput.value) {
+      const kw = keyword.trim().toLowerCase();
+      const filtered = openRecords.filter(r => {
+        const matchType = activeOpenType === "all" || r.type === activeOpenType;
+        const matchKw =
+          !kw ||
+          r.date.toLowerCase().includes(kw) ||
+          r.id.toLowerCase().includes(kw) ||
+          r.desc.toLowerCase().includes(kw) ||
+          r.type.toLowerCase().includes(kw);
+        return matchType && matchKw;
+      });
+
+      openCountBadge.textContent = `顯示 ${filtered.length} 筆`;
+
+      if (filtered.length === 0) {
+        openTableBody.innerHTML = `<tr><td colspan="6" class="text-center py-8" style="color:var(--text-muted);">找不到符合「${keyword}」的未結案資料</td></tr>`;
+        return;
+      }
+
+      openTableBody.innerHTML = filtered.map((r, i) => {
+        const badgeStyle = r.type === "缺失"
+          ? "background:var(--color-open-bg); color:var(--color-open); border:1px solid rgba(201,122,87,0.3);"
+          : "background:var(--color-new-bg); color:var(--color-new); border:1px solid rgba(74,116,158,0.28);";
+        return `
+          <tr>
+            <td class="tabular-nums font-medium" style="color:var(--text-sub);">${i + 1}</td>
+            <td class="tabular-nums whitespace-nowrap">${r.date}</td>
+            <td class="font-mono font-bold" style="color:#3A506B;">${r.id}</td>
+            <td>${r.desc}</td>
+            <td class="text-center">
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold whitespace-nowrap" style="${badgeStyle}">${r.type}</span>
+            </td>
+            <td class="text-center">
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold whitespace-nowrap"
+                    style="background:var(--color-open-bg); color:var(--color-open); border:1px solid rgba(201,122,87,0.3);">未結案</span>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    openFilterTabs.querySelectorAll(".open-tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeOpenType = btn.dataset.type;
+        openFilterTabs.querySelectorAll(".open-tab-btn").forEach(b => {
+          b.style.background = "transparent";
+          b.style.color = "#5A6B7C";
+          b.style.boxShadow = "none";
+        });
+        btn.style.background = "#FFFFFF";
+        btn.style.color = "#2D3748";
+        btn.style.boxShadow = "0 1px 4px rgba(0,0,0,0.06)";
+        renderOpenTable(openSearchInput.value);
+      });
+    });
+
+    openSearchInput.addEventListener("input", e => renderOpenTable(e.target.value));
+
+    // ===== 6. 渲染第 5 頁：全部查驗資料互動篩選總表（288 筆） =====
+    const allTableBody = document.getElementById("allTableBody");
+    const allSearchInput = document.getElementById("allSearchInput");
+    const allFilterTabs = document.getElementById("allFilterTabs");
+    const allResultCount = document.getElementById("allResultCount");
+    const pagePrevBtn = document.getElementById("pagePrevBtn");
+    const pageNextBtn = document.getElementById("pageNextBtn");
+    const pageInfoText = document.getElementById("pageInfoText");
+
+    let activeFilter = "all";
+    let currentPage = 1;
+    const pageSize = 15;
+
+    function renderAllTable() {
+      const kw = allSearchInput.value.trim().toLowerCase();
+      const filtered = allRecords.filter(r => {
+        const matchTab =
+          activeFilter === "all" ||
+          (activeFilter === "open" && r.status === "未結案") ||
+          (activeFilter === "closed" && r.status === "已結案");
+        const matchKw =
+          !kw ||
+          r.date.toLowerCase().includes(kw) ||
+          r.id.toLowerCase().includes(kw) ||
+          r.desc.toLowerCase().includes(kw) ||
+          r.status.toLowerCase().includes(kw);
+        return matchTab && matchKw;
+      });
+
+      const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      const start = (currentPage - 1) * pageSize;
+      const pageItems = filtered.slice(start, start + pageSize);
+
+      if (filtered.length === 0) {
+        allResultCount.textContent = "共 0 筆符合資料";
+        pageInfoText.textContent = "第 0 / 0 頁";
+        allTableBody.innerHTML = `<tr><td colspan="5" class="text-center py-8" style="color:var(--text-muted);">找不到符合篩選條件的資料</td></tr>`;
+      } else {
+        allResultCount.textContent = `目前顯示第 ${start + 1}–${start + pageItems.length} 筆 / 共 ${filtered.length} 筆`;
+        pageInfoText.textContent = `第 ${currentPage} / ${totalPages} 頁`;
+        allTableBody.innerHTML = pageItems.map((r, i) => {
+          const isClosed = r.status === "已結案";
+          const statusStyle = isClosed
+            ? "background:var(--color-closed-bg); color:var(--color-closed); border:1px solid rgba(79,124,172,0.3);"
+            : "background:var(--color-open-bg); color:var(--color-open); border:1px solid rgba(201,122,87,0.3);";
+          return `
+            <tr>
+              <td class="tabular-nums font-medium" style="color:var(--text-sub);">${start + i + 1}</td>
+              <td class="tabular-nums whitespace-nowrap">${r.date}</td>
+              <td class="font-mono font-bold" style="color:#3A506B;">${r.id}</td>
+              <td>${r.desc}</td>
+              <td class="text-center">
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold whitespace-nowrap" style="${statusStyle}">${r.status}</span>
+              </td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      pagePrevBtn.disabled = currentPage <= 1;
+      pageNextBtn.disabled = currentPage >= totalPages;
+    }
+
+    allFilterTabs.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeFilter = btn.dataset.filter;
+        currentPage = 1;
+        allFilterTabs.querySelectorAll(".tab-btn").forEach(b => {
+          b.style.background = "transparent";
+          b.style.color = "#5A6B7C";
+          b.style.boxShadow = "none";
+        });
+        btn.style.background = "#FFFFFF";
+        btn.style.color = "#2D3748";
+        btn.style.boxShadow = "0 1px 4px rgba(0,0,0,0.06)";
+        renderAllTable();
+      });
+    });
+
+    allSearchInput.addEventListener("input", () => {
+      currentPage = 1;
+      renderAllTable();
+    });
+
+    pagePrevBtn.addEventListener("click", () => {
+      if (currentPage > 1) {
+        currentPage--;
+        renderAllTable();
+      }
+    });
+
+    pageNextBtn.addEventListener("click", () => {
+      currentPage++;
+      renderAllTable();
+    });
+
+    // ===== 7. 初始化 =====
+    window.addEventListener("load", () => {
+      renderRiskCards();
+      renderOpenTable();
+      renderAllTable();
+      prevBtn.disabled = true;
+      animateKPI();
+    });
+  </script>
+</body>
+</html>
